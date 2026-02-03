@@ -111,13 +111,13 @@ envelopeRouter.post("/transfer/:from/:to", async (req, res) => {
   try {
     const { rows: envelope_one } = await db.query(`select id, budget from envelopes where id= $1;`, [id_one]);
     const { rows: envelope_two } = await db.query(`select id, budget from envelopes where id= $1;`, [id_two]);
-     if (envelope_one.length === 0 || envelope_two.length === 0) {
+    if (envelope_one.length === 0 || envelope_two.length === 0) {
       return res.status(404).json({ error: "Envelope not found" });
     }
     const amount = parseFloat(req.headers["x-transfer-amount"]);
     const { rows: update_one } = await db.query(`update envelopes set budget=budget - $2 where id=$1 RETURNING *;`, [id_one, amount]);
     const { rows: update_two } = await db.query(`update envelopes set budget=budget + $2 where id=$1 RETURNING *;`, [id_two, amount]);
-   
+
     res.status(200).json({ from: update_one[0], to: update_two[0] });
   } catch (err) {
     console.error("Error deleting envelope:", err);
