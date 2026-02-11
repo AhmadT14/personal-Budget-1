@@ -44,5 +44,5 @@ This is a simple Node.js and Express API project for practicing **personal budge
 
 * **Node.js**
 * **Express.js**
-* **PostgreSQL** (or in-memory for testing)
-* **JSON** for data storage (in-memory for envelopes)
+* **PostgreSQL**
+* **JSON**
